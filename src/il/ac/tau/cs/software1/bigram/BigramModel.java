@@ -112,16 +112,13 @@ public class BigramModel {
         String line;
             while ((line = reader.readLine()) != null) {
                 String[] words = line.trim().split("\\s+");
-                if (words.length <= 2) {
-
                    for (int i = 1 ; i < words.length; i++) {
-                        int first = findIndex(vocabulary, normalizeWord(words[0]));
-                        int second = findIndex(vocabulary, normalizeWord(words[1]));
+                        int first = findIndex(vocabulary, normalizeWord(words[i - 1]));
+                        int second = findIndex(vocabulary, normalizeWord(words[i]));
                         if (first != ELEMENT_NOT_FOUND && second != ELEMENT_NOT_FOUND)
                             frequancies[first][second]++;
                     }
                 }
-            }
         reader.close();
         return frequancies;
     }
