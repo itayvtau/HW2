@@ -107,9 +107,25 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        int[][] frequancies = new int[vocabulary.length][vocabulary.length];
+        BufferedReader reader = new BufferedReader(new FileReader(fileName));
+        String line;
+            while ((line = reader.readLine()) != null) {
+                String[] words = line.trim().split("\\s+");
+                if (words.length <= 2) {
+
+                   for (int i = 1 ; i < words.length; i++) {
+                        int first = findIndex(vocabulary, normalizeWord(words[0]));
+                        int second = findIndex(vocabulary, normalizeWord(words[1]));
+                        if (first != ELEMENT_NOT_FOUND && second != ELEMENT_NOT_FOUND)
+                            frequancies[first][second]++;
+                    }
+                }
+            }
+        reader.close();
+        return frequancies;
     }
+
 
     /*
      * @pre: the method initModel was called (the language model is initialized)
